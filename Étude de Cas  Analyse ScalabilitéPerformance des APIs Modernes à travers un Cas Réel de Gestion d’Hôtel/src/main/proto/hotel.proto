@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+// Définition du service gRPC pour la gestion des réservations d'hôtel
+// Ce fichier décrit les messages et les services pour l'API gRPC
+
+option java_multiple_files = true;
+option java_package = "com.hotel.performance.grpc";
+option java_outer_classname = "HotelProto";
+
+service HotelServiceGrpc {
+  rpc CreateReservation (CreateReservationRequest) returns (ReservationResponse);
+  rpc GetReservation (GetReservationRequest) returns (ReservationResponse);
+  rpc UpdateReservation (UpdateReservationRequest) returns (ReservationResponse);
+  rpc DeleteReservation (DeleteReservationRequest) returns (DeleteReservationResponse);
+}
+
+message CreateReservationRequest {
+  string dateDebut = 1;
+  string dateFin = 2;
+  string preferences = 3;
+  int64 clientId = 4;
+  int64 chambreId = 5;
+}
+
+message GetReservationRequest {
+  int64 id = 1;
+}
+
+message UpdateReservationRequest {
+  int64 id = 1;
+  string dateDebut = 2;
+  string dateFin = 3;
+  string preferences = 4;
+}
+
+message DeleteReservationRequest {
+  int64 id = 1;
+}
+
+message DeleteReservationResponse {
+  bool success = 1;
+}
+
+// ... autres messages pour ReservationResponse, ClientResponse, ChambreResponse ...
